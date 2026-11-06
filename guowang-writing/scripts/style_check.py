@@ -10,6 +10,8 @@
     C 单位不规范/混用     D 条目结构（一是/二是成组性）
     E 段落过长            F 结尾收束句
     G 数字与中文间多余空格
+    H 体例混串（一要/二是） I 同级标题字数不齐
+    J 数据密度偏低
 
 说明: 本脚本只做确定性检查，用于辅助人工复核；提示项需结合语境判断。
 """
@@ -36,6 +38,15 @@ ORDER = ["一是", "二是", "三是", "四是", "五是", "六是", "七是", "
 ITEM_SPLIT = re.compile(
     r"(?=(?:一是|二是|三是|四是|五是|六是|七是|八是|九是|十是)|[一二三四五六七八九十]{1,2}、|（[一二三四五六七八九十]{1,2}）)"
 )
+ORDINALS = "一二三四五六七八九十"
+BOUNDARY = r"(?:(?<=[。；，、：！？\n])|^)"
+YAO_RX = re.compile(rf"{BOUNDARY}([{ORDINALS}])[ \t\n]?要(?=[“\"'‘]?[\u4e00-\u9fff])")
+SHI_RX = re.compile(rf"{BOUNDARY}([{ORDINALS}])[ \t\n]?是(?=[“\"'‘]?[\u4e00-\u9fff])")
+SEC_RX = re.compile(rf"(?m)^(?:#{{1,6}}\s*)?([{ORDINALS}]+)、")
+SUBHEAD_RX = re.compile(rf"(?m)^(?:#{{1,6}}\s*)?（([{ORDINALS}]+)）([^\n]+)")
+DATA_RX = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:%|亿元|万元|亿千瓦时|万千瓦时|万千瓦|千瓦|个|项|条|起|次|人|天|小时|名|台|套|户|座|分|倍|家)"
+)
 CLOSING_WORDS = ["奠定", "贡献", "保障", "请总部放心", "恳请", "建议", "确保", "实效", "创造条件",
                  "以上报告", "请予审议", "汇报", "落实", "推进", "工作"]
 
@@ -60,6 +71,16 @@ def split_paragraphs(text):
                 continue
         paras.append(line)
     return paras
+
+
+def split_sections(text):
+    """按一级标题（一、二、三、）切分为节，返回 [(序号, 节文本), ...]。"""
+    marks = [(m.start(), m.group(1)) for m in SEC_RX.finditer(text)]
+    sections = []
+    for idx, (pos, num) in enumerate(marks):
+        end = marks[idx + 1][0] if idx + 1 < len(marks) else len(text)
+        sections.append((num, text[pos:end]))
+    return sections
 
 
 def scan(text):
@@ -98,6 +119,53 @@ def scan(text):
     for p in item_paras:
         if re.match(r"^一是[，。]", p):
             issues.append(("D2 条目缺概括短语", 0, "“一是”后直接接标点，应先给概括短语", p[:60]))
+
+    # H 体例混串："X要"组内续接"（X+1）是"（如 一要…二要…三是）
+    for num, sec in split_sections(text):
+        hits = list(YAO_RX.finditer(sec))
+        if len({m.group(1) for m in hits}) < 2:
+            continue
+        last = hits[-1]
+        idx = ORDINALS.index(last.group(1))
+        if idx + 1 >= len(ORDINALS):
+            continue
+        nxt = ORDINALS[idx + 1]
+        tail = sec[last.end():last.end() + 1500]
+        m = SHI_RX.search(tail)
+        if m and m.group(1) == nxt:
+            issues.append((
+                "H 体例混串", 0,
+                f"「{num}、」节“{last.group(1)}要”之后续接“{nxt}是”，"
+                f"同一组条目应统一为“{last.group(1)}要、{nxt}要”或全部用“是”",
+                tail[max(0, m.start() - 40):m.end() + 40].strip(),
+            ))
+
+    # I 同级标题字数不齐：（一）（二）… 组内对仗失配
+    for num, sec in split_sections(text):
+        titles = [t.strip() for _, t in SUBHEAD_RX.findall(sec)]
+        titles = [t for t in titles if t.count("，") == 1]
+        if len(titles) >= 3 and len(titles) == len(SUBHEAD_RX.findall(sec)):
+            left = {len(t.split("，")[0]) for t in titles}
+            right = {len(t.split("，")[1]) for t in titles}
+            if len(left) > 1 or len(right) > 1:
+                issues.append((
+                    "I 标题字数不齐", 0,
+                    f"「{num}、」节二级标题对仗失配（前段字数 {sorted(left)}，后段字数 {sorted(right)}），同级标题宜等长",
+                    titles[0][:60],
+                ))
+
+    # J 数据密度（信息项 + 偏低提示）
+    body_chars = len(re.sub(r"\s", "", text))
+    hits = len(DATA_RX.findall(text))
+    if body_chars > 500:
+        density = hits / body_chars * 100
+        print(f"[信息] 数据密度: 每 100 字约 {density:.1f} 个数据点（{hits} 处 / {body_chars} 字）")
+        if density < 0.6:
+            issues.append((
+                "J 数据密度偏低", 0,
+                f"每 100 字仅 {density:.1f} 个数据点；国网讲话/汇报类宜 ≥1，需补充量化支撑",
+                "",
+            ))
 
     # E 段落过长
     for b in paras:
