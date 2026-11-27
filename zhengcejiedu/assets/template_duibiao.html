@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>政策对照表 · 模板</title>
+<!--
+  用途：A4 一页政策对照表骨架。
+  使用方式：整体复制本文件，按下面标号依次替换内容，保留 CSS 与区块顺序。
+  区块：① 标题区 ② 主表 ③ 时间线 ④ 关系说明 ⑤ 引用优先级 ⑥ 可信度脚注
+  导出：python scripts/html2png.py 本文件.html 输出.png
+-->
+<style>
+@page{size:A4 portrait;margin:10mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E8ECF1;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1A2433;
+  -webkit-font-smoothing:antialiased;padding:10px 0}
+.page{width:794px;margin:0 auto;background:#FFFFFF;padding:24px 38px 16px;
+  box-shadow:0 2px 14px rgba(0,0,0,.10)}
+
+/* ① 标题区 */
+.hd{border-bottom:2px solid #1A2433;padding-bottom:8px;margin-bottom:10px}
+.eyebrow{font-size:9.8px;letter-spacing:.2em;color:#B45309;font-weight:600}
+h1{font-size:18.5px;font-weight:700;margin-top:5px;letter-spacing:-.3px}
+.sub{font-size:10.5px;color:#5A6B80;margin-top:5px;line-height:1.55}
+.sub b{color:#9B1C1C}
+
+/* ② 主表 */
+table{width:100%;border-collapse:collapse;font-size:9.8px;line-height:1.5}
+th,td{border:1px solid #C8D2DE;padding:5px 6px;vertical-align:top;text-align:left}
+thead th{background:#1A2433;color:#FFFFFF;font-weight:600;text-align:center;font-size:9.8px}
+td.c{text-align:center}
+.fname{font-weight:700;font-size:10px;color:#1A2433;line-height:1.45}
+.fmeta{font-size:9px;color:#5A6B80;margin-top:2px;line-height:1.45}
+.quote{background:#FBF6E9;border-left:2px solid #B45309;padding:4px 6px;color:#3A2A10;
+  font-size:9.5px;line-height:1.5}
+.quote b{color:#8A3A0B}
+.quote .art{font-weight:700;color:#9B1C1C;display:block;margin-bottom:2px;font-size:9.3px}
+.tag{display:inline-block;font-size:8.8px;padding:1px 5px;border-radius:3px;
+  font-weight:600;white-space:nowrap}
+.t-red{background:#FBE4E4;color:#9B1C1C}      /* 终局要求 / 有效 */
+.t-amber{background:#FCEFD5;color:#8A5A0B}    /* 过渡安排 */
+.t-green{background:#E3F3E8;color:#1E6B39}    /* 现状确认 */
+.t-blue{background:#E4EDF9;color:#1B4F8A}     /* 交易/调度口径 */
+.t-gray{background:#E9EDF2;color:#4A5A6E}     /* 已被覆盖 / 阶段性 */
+
+/* 标题（小） */
+h2{font-size:11.5px;font-weight:700;margin:11px 0 5px;padding-left:7px;
+  border-left:3px solid #B45309;line-height:1.3}
+
+/* ③ 时间线 */
+.tl{margin:3px 0 2px 5px;padding-left:15px;border-left:2px solid #C8D2DE}
+.tl .ev{position:relative;padding:2.5px 0 2.5px 3px;font-size:9.6px;line-height:1.45}
+.tl .ev::before{content:"";position:absolute;left:-20px;top:7px;width:6px;height:6px;
+  border-radius:50%;background:#FFFFFF;border:2px solid #B45309}
+.tl .d{font-weight:700;color:#1A2433;margin-right:6px;font-variant-numeric:tabular-nums}
+.tl .ev.hi::before{background:#B45309}   /* 关键生效日 */
+.tl .e{color:#5A6B80;font-size:9.2px}
+
+/* ④ 关系说明 */
+.note{background:#F0F3F7;border:1px solid #C8D2DE;border-radius:4px;padding:6px 9px;
+  font-size:9.6px;line-height:1.55;color:#2A3B52}
+.note b{color:#1A2433}
+.note .sep{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed #C8D2DE}
+
+/* ⑥ 脚注 */
+.ft{margin-top:9px;padding-top:6px;border-top:1px solid #C8D2DE;
+  font-size:8.5px;color:#6B7A8D;line-height:1.6}
+.ft .lv{font-weight:700;color:#4A5A6E}
+.ft b{color:#4A5A6E}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ① 标题区：一句话结论 + 为什么几份表述不同 -->
+  <div class="hd">
+    <div class="eyebrow">〔领域〕 · 政策溯源</div>
+    <h1>〔问题简写〕的依据：〔N〕文件对照</h1>
+    <div class="sub">〔几份文件表述不同，是因为覆盖不同阶段〕最直接的依据在<b>〔文件简称 + 条号〕</b>。</div>
+  </div>
+
+  <!-- ② 主表：每份文件一行；定性标签选 t-red / t-amber / t-green / t-blue / t-gray -->
+  <table>
+    <thead>
+      <tr>
+        <th style="width:172px">文件</th>
+        <th>原文摘录</th>
+        <th style="width:74px">定性</th>
+        <th style="width:56px">效力</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="fname">① 〔文件全称（版本号）〕</div>
+          <div class="fmeta">〔发文机关〕<br>〔年月〕　·　第 <b>〔条号〕</b> 条</div>
+        </td>
+        <td><div class="quote"><span class="art">〔条号〕 〔条标题〕</span>〔逐字原文，加粗限定词〕</div></td>
+        <td class="c"><span class="tag t-red">〔定性〕</span></td>
+        <td class="c"><span class="tag t-red">有效</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="fname">② 〔文件全称〕</div>
+          <div class="fmeta">〔发文机关〕<br>〔年月日〕　·　〔章节〕</div>
+        </td>
+        <td><div class="quote"><span class="art">〔章节号〕 〔章节名〕</span>〔逐字原文〕</div></td>
+        <td class="c"><span class="tag t-blue">〔定性〕</span></td>
+        <td class="c"><span class="tag t-gray">〔效力〕</span></td>
+      </tr>
+      <!-- 继续追加 <tr>，建议 3~5 行；超过 5 行考虑拆页 -->
+    </tbody>
+  </table>
+
+  <!-- ③ 时间线：按时间排，标出真正的生效日（加 class="ev hi"） -->
+  <h2>时间线</h2>
+  <div class="tl">
+    <div class="ev"><span class="d">〔YYYY-MM-DD〕</span>〔事件〕<span class="e">　〔影响〕</span></div>
+    <div class="ev"><span class="d">〔YYYY-MM-DD〕</span>〔事件〕<span class="e">　〔影响〕</span></div>
+    <div class="ev hi"><span class="d">〔YYYY-MM-DD〕</span><b>〔关键生效事件〕</b><span class="e">　〔条件成立说明〕</span></div>
+  </div>
+
+  <!-- ④ 关系说明：为什么不矛盾 + 一个易混点 -->
+  <h2>几句话为什么不矛盾</h2>
+  <div class="note">
+    〔逐句说明各文件的关系：谁是源头、谁是本地条文、谁是过渡条款、谁已失效〕
+    <span class="sep"><b>易混点：</b>〔最容易混淆的一组概念，说明区别与正确表述〕</span>
+  </div>
+
+  <!-- ⑤ 引用优先级：什么场景引哪一句 -->
+  <h2>写材料时的引用优先级</h2>
+  <table>
+    <thead><tr><th style="width:34%">要说明什么</th><th style="width:26%">首选引用</th><th>原文表述</th></tr></thead>
+    <tbody>
+      <tr><td>〔场景〕</td><td><b>〔文件 + 条号〕</b></td><td>〔原文句〕</td></tr>
+      <tr><td>〔场景〕</td><td>〔文件 + 条号〕</td><td>〔原文句〕</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ⑥ 可信度脚注：按 references/credibility.md 标注 -->
+  <div class="ft">
+    <span class="lv">可信度</span>　〔逐份标注 A/B/C 及获取状态〕。C 级（转载）对外报送前须以官方原件复核。<br>
+    整理：〔YYYY-MM-DD〕　·　用途：内部写材料的引用依据，不构成法律意见。〔版本提示：如有更新版本，条号可能调整〕
+  </div>
+
+</div>
+</body>
+</html>
