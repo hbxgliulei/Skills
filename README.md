@@ -12,6 +12,7 @@
 | [life-decision-guide](life-decision-guide/) | 人生决策问答：内置《高性价比人生指南》全书 34 节 630 条建议（离线检索脚本），按成本/收益/证据等级 A/B/C 排序回答"该不该做、值不值、怎么选、犯不犯法"，每条注明出处 |
 | [ppt-master](ppt-master/) | 源文档（PDF/DOCX/URL/Markdown）转多格式 SVG 内容演示系统 |
 | [rmrb-fetch](rmrb-fetch/) | 人民日报数字报抓取：单日/批量/断点续传/词频统计 |
+| [workplace-old-fox](workplace-old-fox/) | 职场生存判断：由《老狐狸经》蒸馏的 7 个能力（向上读人、安全进言、利害表达、自保留余地、降低威胁感、小人识别、带人激励），每个能力带明确边界与反场景 |
 | [zhengcejiedu](zhengcejiedu/) | 政策溯源与图解：四层政策源检索、原文逐字核对、A/B/C 可信度分级，输出一页 A4 对照表与高分辨率图片 |
 
 ## 安装方式
