@@ -1,9 +1,14 @@
 ---
 name: gongwen-paiban
+display_name: 公文自动排版
+display_name_en: Official Document Formatter
 agent_created: true
 description: 公文自动排版。按行文基本格式标准对 Word 文档进行格式化（字体使用方正系列：小标宋/仿宋/黑体/楷体_GBK），并自动将英文双引号规范为中文引号。支持从
   Markdown/文本创建新公文，也支持对已有 docx 文件重新排版。触发词：公文排版、公文格式化、按标准排版、行文格式、公文标准排版、中文引号、引号替换、引号改中文。如需 GB/T
   9704-2012 国标版，引用 references/gb9704-spec.md 切换。
+description_zh: 按行文基本格式标准对 Word 公文自动排版（方正小标宋/仿宋/黑体/楷体_GBK 字体，A4 页边距与 28pt 固定行距），自动将英文双引号规范为中文引号；支持从 Markdown/文本创建新公文，也支持已有 docx 文件重新排版。
+description_en: Auto-formats Chinese official documents in Word using FZ fonts (Xiao-Biao-Song / FangSong / HeiTi / KaiTi_GBK), A4 margins and 28pt fixed line spacing, and converts straight double quotes into Chinese curly quotes; supports creating documents from Markdown or plain text and reformatting existing .docx files.
+version: 1.0.0
 ---
 
 # 公文自动排版

@@ -1,6 +1,11 @@
 ---
 name: zhengcejiedu
+display_name: 政策溯源与图解
+display_name_en: Policy Source Tracing & Diagramming
 description: 政策溯源与图解。当用户问「这个规定出自哪份文件」「某政策第几条怎么写的」「把这几份文件的原文整理成一页对照表」「这个百分比/数字是哪来的」，或需要核实政策文号、发文机关、日期、条款原文，并输出一页 A4 对照表或图片时使用。覆盖国家部委、能源监管派出机构、省级发改/能源局、电力交易中心调度机构四层政策源，内置可信度分级与原文引用规范。
+description_zh: 政策溯源与图解：按国家部委、监管派出机构、省级发改/能源局、交易/调度四层检索政策原文，锁定文号、发文机关、印发日期与条款序号并逐字核对，判定多份文件属冲突还是分阶段安排，按 A/B/C 分级标注可信度，最终输出一页 A4 原文对照表（含时间线、关系说明与引用优先级）。
+description_en: Traces Chinese energy and power policy statements back to their original documents across four source tiers (ministries, regional regulatory bureaus, provincial DRC/energy bureaus, power exchanges and dispatch centers), verifies document numbers, issuing agencies, dates and clause text, distinguishes conflicting rules from phased arrangements, grades evidence A/B/C, and renders a single-page A4 comparison table with timeline, relationship notes and citation priority.
+version: 1.0.0
 agent_created: true
 ---
 
