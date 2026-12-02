@@ -1,11 +1,16 @@
 ---
 name: workplace-old-fox
+display_name: 职场老狐狸
+display_name_en: Workplace Old Fox
 agent_created: true
 description: |
   职场老狐狸：把《老狐狸经》的处世方法拆成 7 个可执行判断——读懂上司的真实意图、安全地提意见、把是非之争转成利害陈述、在冲突中见好就收、判断该不该示弱、识别并分级应对小人、带团队时的激励节奏。
   适用：上下级关系紧张、提意见被当成挑刺、赢了争论却关系变冷、连续不被提拔、怀疑被同事暗中使坏、团队激励失效。
   不适用：涉及安全合规法律红线的告知义务（应留痕走正式程序）；性骚扰与霸凌（应固定证据走正式程序）；纯业务与技术判断；要求提供整人、构陷、栽赃、行贿方法的请求。
   触发信号：怎么跟领导提意见而不被记恨 / 为什么提拔的不是我 / 同事在背后搞我 / 该不该撕破脸 / 我赢了但他不高兴 / 要不要站队表忠心 / how to push back on my manager / office politics / workplace manipulation / toxic colleague。
+description_zh: 职场老狐狸：把《老狐狸经》的处世方法拆成 7 个可执行判断——读懂上司真实意图、安全地提意见、把是非之争转成利害陈述、在冲突中见好就收、判断该不该示弱、识别并分级应对小人、带团队时的激励节奏；每项判断附适用边界与判停条件，不提供整人、构陷、栽赃类方法。
+description_en: Distills The Old Fox's classic Chinese treatise on workplace conduct into seven actionable judgments — reading a manager's real intent, raising objections safely, reframing right-versus-wrong disputes as interest statements, knowing when to stop, judging when to show weakness, identifying and grading petty adversaries, and pacing team incentives. Each judgment carries explicit boundaries and stop conditions; no manipulation, framing or bribery tactics.
+version: 1.0.0
 metadata:
   cangjie.generated-by: cangjie-tools v2.5.0
   cangjie.variant: single
